@@ -1,0 +1,9 @@
+body { font-family: serif; text-align: justify; }
+h1.titulo { text-align: center; }
+p.first { text-indent: 0; }
+.negrito { font-weight: bold; }
+.vers { font-variant: small-caps; }
+.centro { text-align: center; text-indent: 0; }
+.oculto { display: none; }
+code { font-family: monospace; }
+@media print { p { color: red } }

@@ -1,0 +1,69 @@
+[package]
+name = "epub2pdf"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.95"
+description = "Conversor de EPUB para PDF 100% Rust: interface egui/eframe e tipografia com Typst."
+license = "MIT"
+readme = "README.md"
+keywords = ["epub", "pdf", "converter", "egui", "typst"]
+categories = ["command-line-utilities", "gui", "text-processing"]
+default-run = "epub2pdf"
+
+[features]
+default = ["gui"]
+# Interface gráfica (egui/eframe). Use `--no-default-features` para compilar só a
+# biblioteca e a CLI (útil em servidores/CI sem bibliotecas gráficas).
+gui = ["dep:eframe", "dep:egui_extras", "dep:image", "dep:rfd", "dep:opener"]
+
+[lib]
+name = "epub2pdf"
+path = "src/lib.rs"
+
+[[bin]]
+name = "epub2pdf"
+path = "src/main.rs"
+required-features = ["gui"]
+
+[[bin]]
+name = "epub2pdf-cli"
+path = "src/bin/epub2pdf-cli.rs"
+
+[dependencies]
+# ── Núcleo de conversão ────────────────────────────────────────────────────
+typst = "0.15"
+typst-layout = "0.15"
+typst-pdf = "0.15"
+typst-kit = { version = "0.15", features = ["embedded-fonts", "scan-fonts"] }
+zip = { version = "9", default-features = false, features = ["deflate-flate2-zlib-rs"] }
+roxmltree = "0.21"
+scraper = { version = "0.29", default-features = false }
+ego-tree = "0.11"
+simplecss = "0.2"
+percent-encoding = "2"
+imagesize = "0.15"
+thiserror = "2"
+serde = { version = "1", features = ["derive"] }
+clap = { version = "4", features = ["derive"] }
+# Motor Chrome/Edge: cliente mínimo do protocolo DevTools
+tungstenite = { version = "0.30", default-features = false, features = ["handshake"] }
+serde_json = "1"
+base64 = "0.23"
+
+# ── Interface gráfica (feature "gui") ──────────────────────────────────────
+eframe = { version = "0.38", optional = true, default-features = false, features = [
+    "accesskit", "clipboard", "default_fonts", "glow", "links",
+    "persistence", "system_fonts", "wayland", "x11",
+] }
+egui_extras = { version = "0.38", optional = true, default-features = false, features = ["image"] }
+image = { version = "0.25", optional = true, default-features = false, features = ["png", "jpeg", "gif", "webp"] }
+rfd = { version = "0.18", optional = true }
+opener = { version = "0.9", optional = true, features = ["reveal"] }
+
+[dev-dependencies]
+tempfile = "3"
+
+[profile.release]
+opt-level = 3
+lto = "thin"
+strip = true
